@@ -9,7 +9,12 @@ import SwiftUI
 
 struct PracticeView: View {
     
-    let letter: TamilLetter
+    let letters: [TamilLetter]
+    @State var currentIndex: Int
+    
+    var letter: TamilLetter {
+        letters[currentIndex]
+    }
     
     @State private var clearCanvasTrigger = false
     @State private var showGuide = true
@@ -72,11 +77,25 @@ struct PracticeView: View {
                         WordsView(letter: letter)
                     }
                     .foregroundColor(Color("AccentSaffron"))
+                    
+                    Button(currentIndex == letters.count - 1 ? "Done" : "Next") {
+                        goToNextLetter()
+                    }
+                    .foregroundColor(Color("PrimaryText"))
                 }
                 
                 Spacer()
             }
         }
         .navigationTitle(letter.character)
+    }
+    
+    func goToNextLetter() {
+        if currentIndex < letters.count - 1 {
+            currentIndex += 1
+            clearCanvasTrigger = true
+        } else {
+            dismiss()
+        }
     }
 }

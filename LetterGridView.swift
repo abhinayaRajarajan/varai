@@ -32,7 +32,12 @@ struct LetterGridView: View {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(letters) { letter in
-                            NavigationLink(destination: PracticeView(letter: letter)) {
+                            NavigationLink(
+                                destination: PracticeView(
+                                    letters: letters,
+                                    currentIndex: letters.firstIndex(where: { $0.id == letter.id }) ?? 0
+                                )
+                            ) {
                                 LetterTile(letter: letter)
                             }
                             .buttonStyle(PlainButtonStyle())
