@@ -43,20 +43,22 @@ struct PracticeView: View {
                 
                 ZStack {
                     
-                    // Faint background letter
                     if showGuide {
-                        Text(letter.character)
-                            .font(.system(size: 220, weight: .regular))
-                            .foregroundColor(Color("AccentSaffron").opacity(0.08))
+                        GeometryReader { geo in
+                            Text(letter.character)
+                                .font(.system(size: geo.size.height * 0.7))
+                                .foregroundColor(Color("AccentSaffron").opacity(0.08))
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .offset(y: -geo.size.height * 0.09)
+                        }
                     }
                     
-                    // Canvas on top
                     CanvasView(clearTrigger: $clearCanvasTrigger)
                 }
-                .frame(height: 300)
-                .padding(.horizontal, 60)
+                .frame(height: 500)
                 .background(Color("CardSurface"))
                 .cornerRadius(24)
+                .padding(.horizontal, 40)
                 
                 // Buttons
                 HStack(spacing: 24) {

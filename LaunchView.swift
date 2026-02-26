@@ -47,7 +47,7 @@ struct LaunchView: View {
                 Spacer()
                 
                 Text("Tap anywhere to begin")
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundColor(Color("MutedText").opacity(0.6))
                     .padding(.bottom, 48)
             }
