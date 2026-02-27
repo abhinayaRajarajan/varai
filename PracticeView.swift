@@ -47,26 +47,25 @@ struct PracticeView: View {
             VStack(spacing: 40) {
                 
                 // Letter Header
-                VStack(spacing: 8) {
+                VStack(spacing: 10) {
                     Text(letter.character)
                         .font(.system(size: 120, weight: .medium))
                         .foregroundColor(Color("AccentSaffron"))
                     
-                    HStack(spacing: 10) {
-                        Text(letter.transliteration)
-                            .font(.system(size: 20, weight: .light))
-                            .foregroundColor(Color("MutedText"))
-                        
-                        Button {
-                            speak(letter.pronunciation)
-                        } label: {
-                            Image(systemName: "speaker.wave.2.fill")
-                                .font(.system(size: 16))
-                                .foregroundColor(Color("AccentSaffron"))
-                                .padding(8)
-                                .background(Color("AccentSaffron").opacity(0.12))
-                                .clipShape(Circle())
-                        }
+                    
+                    Text(letter.transliteration)
+                        .font(.system(size: 30, weight: .light))
+                        .foregroundColor(Color("MutedText"))
+                    
+                    Button {
+                        speak(letter.pronunciation)
+                    } label: {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .font(.system(size: 16))
+                            .foregroundColor(Color("AccentSaffron"))
+                            .padding(8)
+                            .background(Color("AccentSaffron").opacity(0.12))
+                            .clipShape(Circle())
                     }
                 }
                 .padding(.top, 60)
