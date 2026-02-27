@@ -31,6 +31,7 @@ struct PracticeView: View {
     @State private var practiceMode: PracticeMode = .practicing
     @StateObject private var animator = StrokeAnimator()
     @State private var canvasSize: CGSize = .zero
+    @State private var hasShownWatch = false
     
     // For saving strokes (temporary — remove after recording all letters)
     @State private var canvasViewRef: PKCanvasView?
@@ -109,7 +110,13 @@ struct PracticeView: View {
                         Color("CardSurface")
                             .onAppear {
                                 canvasSize = geo.size
-                                startWatchingIfAvailable()
+                                if !hasShownWatch {
+                                    startWatchingIfAvailable()
+                                    hasShownWatch = true
+                                } else {
+                                    practiceMode = .practicing
+                                    animator.stop()
+                                }
                             }
                     }
                 )
@@ -151,7 +158,9 @@ struct PracticeView: View {
             }
         }
         .onChange(of: currentIndex) { _ in
+            hasShownWatch = false
             startWatchingIfAvailable()
+            hasShownWatch = true
         }
     }
     
