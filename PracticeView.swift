@@ -64,7 +64,7 @@ struct PracticeView: View {
                         .foregroundColor(Color("MutedText"))
                     
                     Button {
-                        speak(letter.pronunciation)
+                        speakLetter(letter)
                     } label: {
                         Image(systemName: "speaker.wave.2.fill")
                             .font(.system(size: 16))
@@ -419,11 +419,27 @@ struct PracticeView: View {
         }
     }
     
+    func speakLetter(_ letter: TamilLetter) {
+        let hasTamilVoice = AVSpeechSynthesisVoice(language: "ta-IN") != nil
+        
+        let utterance: AVSpeechUtterance
+        if hasTamilVoice {
+            // Tamil voice available — speak the actual Tamil character
+            utterance = AVSpeechUtterance(string: letter.character)
+            utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN")
+        } else {
+            // No Tamil voice — speak the English transliteration
+            utterance = AVSpeechUtterance(string: letter.pronunciation)
+            utterance.voice = AVSpeechSynthesisVoice(language: "en-IN")
+        }
+        utterance.rate = 0.4
+        synthesizer.speak(utterance)
+    }
+    
     func speak(_ text: String) {
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN") ?? AVSpeechSynthesisVoice(language: "en-IN")
         utterance.rate = 0.4
-        let synthesizer = AVSpeechSynthesizer()
         synthesizer.speak(utterance)
     }
 }

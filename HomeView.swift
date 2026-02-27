@@ -85,7 +85,7 @@ struct HomeView: View {
             }
         }
         .navigationBarHidden(true)
-        .sheet(isPresented: $showAbout) {
+        .fullScreenCover(isPresented: $showAbout) {
             AboutView()
         }
     }
@@ -157,16 +157,188 @@ struct LetterCategoryCard: View {
 
 
 
-// MARK: - About View placeholder
+// MARK: - About Tamil Script View
 
 struct AboutView: View {
+    @Environment(\.dismiss) var dismiss
+    
+    // Background letters for each section
+    private let bgLetters = ["அ", "ஆ", "தமிழ்", "உ", "ந", "வ"]
+    
     var body: some View {
         ZStack {
             Color("AppBackground")
                 .ignoresSafeArea()
-            Text("About Tamil Script")
-                .foregroundColor(Color("PrimaryText"))
+            
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 0) {
+                    
+                    // Section 1: The Origin
+                    aboutSection(
+                        label: "The Origin",
+                        headline: "Every curve has a reason.",
+                        body: "Tamil letters are rounded because they were written on palm leaves. Straight lines would tear the surface. Every curve you trace carries that memory.",
+                        bgLetter: "அ"
+                    )
+                    
+                    // Section 2: The Age
+                    aboutSection(
+                        label: "The Age",
+                        headline: "2,000 years of unbroken writing.",
+                        body: "Tamil is one of the world's oldest living languages. Its script has been written continuously for over two millennia.",
+                        bgLetter: "தமிழ்"
+                    )
+                    
+                    // Section 3: The Structure
+                    aboutSection(
+                        label: "The Structure",
+                        headline: "247 characters. 18 roots.",
+                        body: "Every character in Tamil script emerges from just 18 root letters. You are learning where everything begins.",
+                        bgLetter: "உ"
+                    )
+                    
+                    // Section 4: The System
+                    VStack(alignment: .leading, spacing: 0) {
+                        ZStack(alignment: .topLeading) {
+                            // Background letter
+                            Text("ஒ")
+                                .font(.system(size: 300, weight: .medium))
+                                .foregroundColor(Color("AccentSaffron").opacity(0.03))
+                                .frame(maxWidth: .infinity)
+                            
+                            VStack(alignment: .leading, spacing: 20) {
+                                Text("The System")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundColor(Color("AccentSaffron"))
+                                
+                                Text("Two families. One script.")
+                                    .font(.system(size: 36, weight: .medium))
+                                    .foregroundColor(Color("PrimaryText"))
+                                
+                                Text("Tamil has two root families — Uyir, the vowels that carry breath, and Mei, the consonants that carry form. When they combine they create 216 compound characters. Together with the roots, that's 247 total.")
+                                    .font(.system(size: 18, weight: .light))
+                                    .foregroundColor(Color("MutedText"))
+                                    .lineSpacing(6)
+                                
+                                // Uyir + Mei = 247 visual
+                                HStack(spacing: 16) {
+                                    HStack(spacing: 8) {
+                                        Text("உயிர்")
+                                            .font(.system(size: 18, weight: .medium))
+                                            .foregroundColor(Color("AccentSaffron"))
+                                        Text("Uyir — 12")
+                                            .font(.system(size: 14, weight: .light))
+                                            .foregroundColor(Color("MutedText"))
+                                    }
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 12)
+                                    .background(Color("CardSurface"))
+                                    .cornerRadius(20)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 20)
+                                            .stroke(Color("CardBorder"), lineWidth: 0.5)
+                                    )
+                                    
+                                    Text("+")
+                                        .font(.system(size: 20, weight: .light))
+                                        .foregroundColor(Color("MutedText"))
+                                    
+                                    HStack(spacing: 8) {
+                                        Text("மெய்")
+                                            .font(.system(size: 18, weight: .medium))
+                                            .foregroundColor(Color("AccentSaffron"))
+                                        Text("Mei — 18")
+                                            .font(.system(size: 14, weight: .light))
+                                            .foregroundColor(Color("MutedText"))
+                                    }
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 12)
+                                    .background(Color("CardSurface"))
+                                    .cornerRadius(20)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 20)
+                                            .stroke(Color("CardBorder"), lineWidth: 0.5)
+                                    )
+                                    
+                                    Text("=")
+                                        .font(.system(size: 20, weight: .light))
+                                        .foregroundColor(Color("MutedText"))
+                                    
+                                    Text("247")
+                                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                                        .foregroundColor(Color("AccentSaffron"))
+                                }
+                                .padding(.top, 8)
+                            }
+                            .padding(.horizontal, 60)
+                            .padding(.vertical, 80)
+                        }
+                    }
+                    
+                    // Section 5: The Sound
+                    aboutSection(
+                        label: "The Sound",
+                        headline: "What you see is what you hear.",
+                        body: "Every Tamil letter has an exact, unchanging pronunciation. Unlike English, the script never lies.",
+                        bgLetter: "ந"
+                    )
+                    
+                    // CTA: Start Writing
+                    VStack(spacing: 20) {
+                        Text("Pick up your pencil.")
+                            .font(.system(size: 36, weight: .medium))
+                            .foregroundColor(Color("AccentSaffron"))
+                        
+                        Text("The letters have been waiting.")
+                            .font(.system(size: 20, weight: .light))
+                            .foregroundColor(Color("MutedText"))
+                        
+                        Button {
+                            dismiss()
+                        } label: {
+                            Text("Start Writing")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 48)
+                                .padding(.vertical, 16)
+                                .background(Color("AccentSaffron"))
+                                .cornerRadius(16)
+                        }
+                        .padding(.top, 8)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 100)
+                }
+            }
+        }
+    }
+    
+    // MARK: - Reusable Section
+    
+    private func aboutSection(label: String, headline: String, body: String, bgLetter: String) -> some View {
+        ZStack(alignment: .topLeading) {
+            // Faint background letter
+            Text(bgLetter)
+                .font(.system(size: 300, weight: .medium))
+                .foregroundColor(Color("AccentSaffron").opacity(0.03))
+                .frame(maxWidth: .infinity)
+            
+            VStack(alignment: .leading, spacing: 20) {
+                Text(label)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(Color("AccentSaffron"))
+                
+                Text(headline)
+                    .font(.system(size: 36, weight: .medium))
+                    .foregroundColor(Color("PrimaryText"))
+                
+                Text(body)
+                    .font(.system(size: 18, weight: .light))
+                    .foregroundColor(Color("MutedText"))
+                    .lineSpacing(6)
+            }
+            .padding(.horizontal, 60)
+            .padding(.vertical, 80)
         }
     }
 }
-
