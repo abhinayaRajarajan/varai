@@ -70,39 +70,38 @@ struct PracticeView: View {
                 }
                 .padding(.top, 60)
                 
-                // Guide toggle (only when practicing)
-                if practiceMode == .practicing {
-                    Button(showGuide ? "Hide Guide" : "Show Guide") {
-                        showGuide.toggle()
-                    }
-                    .foregroundColor(Color("MutedText"))
-                }
-                
-                // Canvas
-                ZStack {
-                    // Faint guide: always on when watching, toggleable when practicing
-                    if practiceMode == .watching || showGuide {
-                        GeometryReader { geo in
-                            Text(letter.character)
-                                .font(.system(size: geo.size.height * 0.7))
-                                .foregroundColor(Color("AccentSaffron").opacity(0.08))
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .offset(y: -geo.size.height * 0.09)
+                // Canvas with overlay toolbar
+                ZStack(alignment: .bottom) {
+                    ZStack {
+                        // Faint guide
+                        if practiceMode == .watching || showGuide {
+                            GeometryReader { geo in
+                                Text(letter.character)
+                                    .font(.system(size: geo.size.height * 0.7))
+                                    .foregroundColor(Color("AccentSaffron").opacity(0.08))
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .offset(y: -geo.size.height * 0.09)
+                            }
+                        }
+                        
+                        if practiceMode == .watching {
+                            ReplayCanvasView(drawing: animator.currentDrawing)
+                        } else {
+                            CanvasView(
+                                clearTrigger: $clearCanvasTrigger,
+                                onCanvasReady: { canvas in
+                                    DispatchQueue.main.async {
+                                        canvasViewRef = canvas
+                                    }
+                                }
+                            )
                         }
                     }
                     
-                    if practiceMode == .watching {
-                        ReplayCanvasView(drawing: animator.currentDrawing)
-                    } else {
-                        CanvasView(
-                            clearTrigger: $clearCanvasTrigger,
-                            onCanvasReady: { canvas in
-                                DispatchQueue.main.async {
-                                    canvasViewRef = canvas
-                                }
-                            }
-                        )
-                    }
+                    // Canvas overlay toolbar
+                    canvasToolbar
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
                 }
                 .frame(height: 500)
                 .background(
@@ -117,14 +116,12 @@ struct PracticeView: View {
                 .cornerRadius(24)
                 .padding(.horizontal, 40)
                 
-                // Buttons
-                if practiceMode == .watching {
-                    watchingButtons
-                } else {
-                    practicingButtons
-                }
-                
                 Spacer()
+                
+                // Navigation: Previous / Next — far from canvas
+                navigationButtons
+                    .padding(.horizontal, 40)
+                    .padding(.bottom, 20)
             }
             
             // Save confirmation overlay
@@ -137,76 +134,130 @@ struct PracticeView: View {
                         .padding(.horizontal, 24)
                         .padding(.vertical, 12)
                         .background(Color("AccentSaffron").cornerRadius(20))
-                        .padding(.bottom, 40)
+                        .padding(.bottom, 100)
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .navigationTitle(letter.character)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                NavigationLink {
+                    WordsView(letter: letter)
+                } label: {
+                    Image(systemName: "book.fill")
+                        .foregroundColor(Color("AccentSaffron"))
+                }
+            }
+        }
         .onChange(of: currentIndex) { _ in
             startWatchingIfAvailable()
         }
     }
     
-    // MARK: - Watching Mode Buttons
+    // MARK: - Canvas Overlay Toolbar
     
-    private var watchingButtons: some View {
-        HStack(spacing: 24) {
-            Button {
-                startWatchingIfAvailable()
-            } label: {
-                Label("Watch Again", systemImage: "arrow.counterclockwise")
-            }
-            .foregroundColor(Color("MutedText"))
-            
-            Button {
-                practiceMode = .practicing
-                clearCanvasTrigger = true
-                animator.stop()
-            } label: {
-                Label("Try it Yourself", systemImage: "pencil.tip")
-            }
-            .foregroundColor(Color("AccentSaffron"))
-        }
-        .opacity(animator.animationComplete ? 1.0 : 0.4)
-        .disabled(!animator.animationComplete)
-        .animation(.easeInOut(duration: 0.3), value: animator.animationComplete)
-    }
-    
-    // MARK: - Practicing Mode Buttons
-    
-    private var practicingButtons: some View {
-        HStack(spacing: 24) {
-            
-            Button("Clear") {
-                clearCanvasTrigger = true
-            }
-            .foregroundColor(Color("MutedText"))
-            
-            // TEMPORARY: Save button — remove after recording all letters
-            Button {
-                saveCurrentStroke()
-            } label: {
-                Label("Save", systemImage: "square.and.arrow.down")
-            }
-            .foregroundColor(Color("AccentSaffron").opacity(0.7))
-            
-            if StrokeDataManager.hasRecording(for: letter.character) {
+    private var canvasToolbar: some View {
+        HStack(spacing: 20) {
+            if practiceMode == .watching {
+                // Watching mode controls
                 Button {
                     startWatchingIfAvailable()
                 } label: {
-                    Label("Watch", systemImage: "play.fill")
+                    HStack(spacing: 5) {
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 15, weight: .medium))
+                        Text("Watch Again")
+                            .font(.system(size: 14, weight: .medium))
+                    }
+                }
+                .disabled(!animator.animationComplete)
+                
+                Button {
+                    practiceMode = .practicing
+                    clearCanvasTrigger = true
+                    animator.stop()
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "pencil.tip")
+                            .font(.system(size: 13, weight: .medium))
+                        Text("Try it Yourself")
+                            .font(.system(size: 14, weight: .medium))
+                    }
                 }
                 .foregroundColor(Color("AccentSaffron"))
+                .disabled(!animator.animationComplete)
+                
+            } else {
+                // Practicing mode controls
+                Button {
+                    showGuide.toggle()
+                } label: {
+                    Image(systemName: showGuide ? "eye.fill" : "eye.slash.fill")
+                        .font(.system(size: 15))
+                }
+                
+                if StrokeDataManager.hasRecording(for: letter.character) {
+                    Button {
+                        startWatchingIfAvailable()
+                    } label: {
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 13))
+                    }
+                }
+                
+                Button {
+                    clearCanvasTrigger = true
+                } label: {
+                    Image(systemName: "arrow.counterclockwise")
+                        .font(.system(size: 15))
+                }
+                
+                // TEMPORARY: Save button — remove after recording all letters
+                Button {
+                    saveCurrentStroke()
+                } label: {
+                    Image(systemName: "square.and.arrow.down")
+                        .font(.system(size: 15))
+                }
+                .foregroundColor(Color("AccentSaffron").opacity(0.7))
             }
-            
-            NavigationLink("See in Words") {
-                WordsView(letter: letter)
+        }
+        .foregroundColor(Color("PrimaryText"))
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(.ultraThinMaterial)
+        .cornerRadius(20)
+        .opacity(practiceMode == .watching && !animator.animationComplete ? 0.4 : 1.0)
+        .animation(.easeInOut(duration: 0.3), value: animator.animationComplete)
+    }
+    
+    // MARK: - Bottom Navigation
+    
+    private var navigationButtons: some View {
+        HStack {
+            Button {
+                goToPreviousLetter()
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "chevron.left")
+                    Text("Previous")
+                }
+                .font(.system(size: 16, weight: .light))
             }
-            .foregroundColor(Color("AccentSaffron"))
+            .foregroundColor(currentIndex > 0 ? Color("MutedText") : Color("MutedText").opacity(0.3))
+            .disabled(currentIndex == 0)
             
-            Button(currentIndex == letters.count - 1 ? "Done" : "Next") {
+            Spacer()
+            
+            Button {
                 goToNextLetter()
+            } label: {
+                HStack(spacing: 6) {
+                    Text(currentIndex == letters.count - 1 ? "Done" : "Next")
+                    Image(systemName: currentIndex == letters.count - 1 ? "checkmark" : "chevron.right")
+                }
+                .font(.system(size: 16, weight: .medium))
             }
             .foregroundColor(Color("PrimaryText"))
         }
@@ -222,6 +273,13 @@ struct PracticeView: View {
             animator.startReplay(drawing: drawing)
         } else {
             practiceMode = .practicing
+        }
+    }
+    
+    private func goToPreviousLetter() {
+        if currentIndex > 0 {
+            currentIndex -= 1
+            clearCanvasTrigger = true
         }
     }
     
