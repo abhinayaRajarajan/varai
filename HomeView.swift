@@ -58,7 +58,7 @@ struct HomeView: View {
                         LetterCategoryCard(
                             tamilTitle: "மெய்",
                             englishTitle: "Consonants",
-                            count: "6 letters",
+                            count: "18 letters",
                             tooltip: "Mei — body letters. They come alive when joined with a vowel"
                         )
                     }

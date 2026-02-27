@@ -19,8 +19,8 @@ struct TamilLetter: Identifiable {
 }
 
 enum LetterType {
-    case vowel      // Uyir
-    case consonant  // Mei
+    case vowel
+    case consonant
 }
 
 struct TamilWord: Identifiable {
@@ -57,8 +57,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "இ",
-        transliteration: "i",
-        pronunciation: "i",
+        transliteration: "e",
+        pronunciation: "e",
         exampleWords: [
             TamilWord(tamil: "இல்லம்", english: "Home", culturalNote: "Home and family are the heart of Tamil life"),
             TamilWord(tamil: "இசை", english: "Music", culturalNote: "Tamil classical music is one of the oldest traditions"),
@@ -68,8 +68,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "ஈ",
-        transliteration: "ii",
-        pronunciation: "ii",
+        transliteration: "ee",
+        pronunciation: "ee",
         exampleWords: [
             TamilWord(tamil: "ஈடு", english: "Match", culturalNote: "Used in Tamil proverbs about equality"),
             TamilWord(tamil: "ஈர்ப்பு", english: "Attraction", culturalNote: "The pull between people and nature"),
@@ -101,8 +101,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "எ",
-        transliteration: "e",
-        pronunciation: "e",
+        transliteration: "ye",
+        pronunciation: "ye",
         exampleWords: [
             TamilWord(tamil: "எழுத்து", english: "Letter/Writing", culturalNote: "The Tamil word for writing itself"),
             TamilWord(tamil: "எண்", english: "Number/Thought", culturalNote: "Tamil had advanced mathematics in ancient times"),
@@ -112,8 +112,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "ஏ",
-        transliteration: "ee",
-        pronunciation: "ee",
+        transliteration: "yae",
+        pronunciation: "yae",
         exampleWords: [
             TamilWord(tamil: "ஏடு", english: "Manuscript", culturalNote: "Palm leaf manuscripts preserved Tamil knowledge"),
             TamilWord(tamil: "ஏர்", english: "Plough", culturalNote: "Agriculture was the pride of ancient Tamil kingdoms"),
@@ -123,8 +123,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "ஐ",
-        transliteration: "ai",
-        pronunciation: "ai",
+        transliteration: "i",
+        pronunciation: "i",
         exampleWords: [
             TamilWord(tamil: "ஐந்து", english: "Five", culturalNote: "Five landscapes defined classical Tamil poetry"),
             TamilWord(tamil: "ஐயன்", english: "Revered one", culturalNote: "A term of deep respect in Tamil culture"),
@@ -145,8 +145,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "ஓ",
-        transliteration: "oo",
-        pronunciation: "oo",
+        transliteration: "oa",
+        pronunciation: "oa",
         exampleWords: [
             TamilWord(tamil: "ஓலை", english: "Palm leaf", culturalNote: "The very surface Tamil was first written on"),
             TamilWord(tamil: "ஓவியம்", english: "Painting", culturalNote: "Tamil cave paintings date back thousands of years"),
@@ -156,8 +156,8 @@ let tamilVowels: [TamilLetter] = [
     ),
     TamilLetter(
         character: "ஔ",
-        transliteration: "au",
-        pronunciation: "au",
+        transliteration: "ow",
+        pronunciation: "ow",
         exampleWords: [
             TamilWord(tamil: "ஔவை", english: "Avvaiyar", culturalNote: "A legendary Tamil poet whose wisdom shaped generations"),
             TamilWord(tamil: "ஔடதம்", english: "Medicine", culturalNote: "Tamil Siddha medicine is one of the world's oldest systems"),
@@ -167,13 +167,13 @@ let tamilVowels: [TamilLetter] = [
     )
 ]
 
-// MARK: - Consonant Data (Mei - 6 selected letters)
+// MARK: - Consonant Data (Mei - All 18 pure form letters)
 
 let tamilConsonants: [TamilLetter] = [
     TamilLetter(
-        character: "க",
-        transliteration: "ka",
-        pronunciation: "ka",
+        character: "க்",
+        transliteration: "ik",
+        pronunciation: "ik",
         exampleWords: [
             TamilWord(tamil: "கடல்", english: "Sea", culturalNote: "The sea defined Tamil trade and poetry"),
             TamilWord(tamil: "கனவு", english: "Dream", culturalNote: "Dreams are powerful omens in Tamil tradition"),
@@ -182,9 +182,20 @@ let tamilConsonants: [TamilLetter] = [
         type: .consonant
     ),
     TamilLetter(
-        character: "ச",
-        transliteration: "sa",
-        pronunciation: "sa",
+        character: "ங்",
+        transliteration: "ing",
+        pronunciation: "ing",
+        exampleWords: [
+            TamilWord(tamil: "தங்கம்", english: "Gold", culturalNote: "Gold holds deep cultural significance in Tamil tradition"),
+            TamilWord(tamil: "பங்கு", english: "Share", culturalNote: "Sharing is a core value in Tamil community life"),
+            TamilWord(tamil: "மங்கல்", english: "Auspicious", culturalNote: "Used in Tamil wedding and festival contexts")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ச்",
+        transliteration: "ich",
+        pronunciation: "ich",
         exampleWords: [
             TamilWord(tamil: "சொல்", english: "Word", culturalNote: "Tamil grammarians elevated the word to near-sacred status"),
             TamilWord(tamil: "சந்திரன்", english: "Moon", culturalNote: "The moon is a central image in Tamil love poetry"),
@@ -193,31 +204,75 @@ let tamilConsonants: [TamilLetter] = [
         type: .consonant
     ),
     TamilLetter(
-        character: "த",
-        transliteration: "tha",
-        pronunciation: "tha",
+        character: "ஞ்",
+        transliteration: "inj",
+        pronunciation: "inj",
+        exampleWords: [
+            TamilWord(tamil: "ஞானம்", english: "Wisdom", culturalNote: "Wisdom is the highest pursuit in Tamil philosophy"),
+            TamilWord(tamil: "ஞாயிறு", english: "Sun", culturalNote: "The sun was worshipped in ancient Tamil civilization"),
+            TamilWord(tamil: "ஞாபகம்", english: "Memory", culturalNote: "Memory and remembrance are central to Tamil identity")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ட்",
+        transliteration: "it",
+        pronunciation: "it",
+        exampleWords: [
+            TamilWord(tamil: "டமாரம்", english: "Drum", culturalNote: "Drums are sacred in Tamil temple traditions"),
+            TamilWord(tamil: "கட்டு", english: "Bundle/Build", culturalNote: "Building and craftsmanship in ancient Tamil society"),
+            TamilWord(tamil: "பட்டு", english: "Silk", culturalNote: "Tamil silk weaving tradition spans centuries")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ண்",
+        transliteration: "inn",
+        pronunciation: "inn",
+        exampleWords: [
+            TamilWord(tamil: "மண்", english: "Earth/Soil", culturalNote: "The earth is sacred in Tamil agricultural tradition"),
+            TamilWord(tamil: "வண்ணம்", english: "Colour", culturalNote: "Colour and art are deeply celebrated in Tamil culture"),
+            TamilWord(tamil: "கண்", english: "Eye", culturalNote: "Eyes are a major symbol in Tamil love poetry")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "த்",
+        transliteration: "ith",
+        pronunciation: "ith",
         exampleWords: [
             TamilWord(tamil: "தாய்", english: "Mother", culturalNote: "Motherhood is deeply revered in Tamil tradition"),
             TamilWord(tamil: "தமிழ்", english: "Tamil", culturalNote: "The language itself — ancient, living, and proud"),
-            TamilWord(tamil: "தலைவன்", english: "Leader/Hero", culturalNote: "The hero archetype in classical Tamil poetry")
+            TamilWord(tamil: "தலைவன்", english: "Hero", culturalNote: "The hero archetype in classical Tamil poetry")
         ],
         type: .consonant
     ),
     TamilLetter(
-        character: "ந",
-        transliteration: "na",
-        pronunciation: "na",
+        character: "ந்",
+        transliteration: "indh",
+        pronunciation: "indh",
         exampleWords: [
             TamilWord(tamil: "நண்பன்", english: "Friend", culturalNote: "Friendship is a major theme in Tamil Sangam poetry"),
             TamilWord(tamil: "நிலவு", english: "Moonlight", culturalNote: "Moonlight symbolises longing in Tamil love poems"),
-            TamilWord(tamil: "நம்பிக்கை", english: "Trust/Hope", culturalNote: "A foundational value in Tamil community life")
+            TamilWord(tamil: "நம்பிக்கை", english: "Trust", culturalNote: "A foundational value in Tamil community life")
         ],
         type: .consonant
     ),
     TamilLetter(
-        character: "ம",
-        transliteration: "ma",
-        pronunciation: "ma",
+        character: "ப்",
+        transliteration: "ip",
+        pronunciation: "ip",
+        exampleWords: [
+            TamilWord(tamil: "பூ", english: "Flower", culturalNote: "Flowers carry deep symbolic meaning in Tamil poetry"),
+            TamilWord(tamil: "பாடல்", english: "Song", culturalNote: "Tamil classical music is one of the oldest traditions"),
+            TamilWord(tamil: "பண்பு", english: "Virtue", culturalNote: "Character and virtue are central to Tamil ethics")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ம்",
+        transliteration: "im",
+        pronunciation: "im",
         exampleWords: [
             TamilWord(tamil: "மலர்", english: "Flower", culturalNote: "Flowers carry deep symbolic meaning in Tamil poetry"),
             TamilWord(tamil: "மழை", english: "Rain", culturalNote: "Rain is celebrated as life-giving in Tamil culture"),
@@ -226,13 +281,90 @@ let tamilConsonants: [TamilLetter] = [
         type: .consonant
     ),
     TamilLetter(
-        character: "வ",
-        transliteration: "va",
-        pronunciation: "va",
+        character: "ய்",
+        transliteration: "yi",
+        pronunciation: "yi",
+        exampleWords: [
+            TamilWord(tamil: "யானை", english: "Elephant", culturalNote: "Elephants are sacred in Tamil temple tradition"),
+            TamilWord(tamil: "யாழ்", english: "Lute", culturalNote: "The yazh is an ancient Tamil string instrument"),
+            TamilWord(tamil: "யுகம்", english: "Era/Age", culturalNote: "Tamil literature spans multiple yugas or ages")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ர்",
+        transliteration: "ir",
+        pronunciation: "ir",
+        exampleWords: [
+            TamilWord(tamil: "ரதம்", english: "Chariot", culturalNote: "Chariots appear throughout Tamil epic literature"),
+            TamilWord(tamil: "இரவு", english: "Night", culturalNote: "Night is a recurring setting in Tamil love poetry"),
+            TamilWord(tamil: "அரசு", english: "Kingdom", culturalNote: "Tamil kingdoms were among the ancient world's greatest")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ல்",
+        transliteration: "il",
+        pronunciation: "il",
+        exampleWords: [
+            TamilWord(tamil: "லட்சியம்", english: "Goal/Ideal", culturalNote: "Pursuit of ideals is celebrated in Tamil philosophy"),
+            TamilWord(tamil: "கலை", english: "Art", culturalNote: "Tamil arts and crafts have a 2000 year history"),
+            TamilWord(tamil: "மலை", english: "Mountain", culturalNote: "Mountains represent the Kurinji landscape in Tamil poetry")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "வ்",
+        transliteration: "iv",
+        pronunciation: "iv",
         exampleWords: [
             TamilWord(tamil: "வாழ்க்கை", english: "Life", culturalNote: "Tamil literature celebrates the fullness of life"),
             TamilWord(tamil: "வானம்", english: "Sky", culturalNote: "The sky as infinite possibility in Tamil thought"),
             TamilWord(tamil: "வரலாறு", english: "History", culturalNote: "Tamil history stretches back over 2000 years")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ழ்",
+        transliteration: "izh",
+        pronunciation: "izh",
+        exampleWords: [
+            TamilWord(tamil: "தமிழ்", english: "Tamil", culturalNote: "The zh sound is unique to Tamil — found nowhere else"),
+            TamilWord(tamil: "வாழ்வு", english: "Living", culturalNote: "The act of living fully celebrated in Tamil culture"),
+            TamilWord(tamil: "கீழ்", english: "Below/East", culturalNote: "Directional words carry poetic meaning in Tamil")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ள்",
+        transliteration: "ill",
+        pronunciation: "ill",
+        exampleWords: [
+            TamilWord(tamil: "களம்", english: "Arena/Field", culturalNote: "The battlefield and paddy field share this word"),
+            TamilWord(tamil: "விளக்கு", english: "Lamp", culturalNote: "The lamp is a sacred symbol in Tamil homes"),
+            TamilWord(tamil: "பள்ளி", english: "School/Temple", culturalNote: "Learning and worship share the same word in Tamil")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ற்",
+        transliteration: "irr",
+        pronunciation: "irr",
+        exampleWords: [
+            TamilWord(tamil: "நாறு", english: "Fragrance", culturalNote: "Fragrance is a powerful symbol in Tamil Sangam poetry"),
+            TamilWord(tamil: "பறவை", english: "Bird", culturalNote: "Birds carry messages in classical Tamil love poems"),
+            TamilWord(tamil: "உற்சாகம்", english: "Enthusiasm", culturalNote: "Celebrated as a life-giving quality in Tamil ethics")
+        ],
+        type: .consonant
+    ),
+    TamilLetter(
+        character: "ன்",
+        transliteration: "in",
+        pronunciation: "in",
+        exampleWords: [
+            TamilWord(tamil: "மனிதன்", english: "Human", culturalNote: "Humanity and dignity are core Tamil values"),
+            TamilWord(tamil: "வான்", english: "Sky/Heaven", culturalNote: "The sky above as a symbol of the divine in Tamil poetry"),
+            TamilWord(tamil: "தென்றல்", english: "Southern breeze", culturalNote: "The south wind is a beloved image in Tamil love poetry")
         ],
         type: .consonant
     )
