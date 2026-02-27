@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import AVFoundation
 
 struct WordsView: View {
     
     let letter: TamilLetter
+    
+    @State private var synthesizer = AVSpeechSynthesizer()
     
     var body: some View {
         ZStack {
@@ -19,19 +22,54 @@ struct WordsView: View {
             ScrollView {
                 VStack(spacing: 40) {
                     
-                    Text("See this letter in words")
-                        .font(.system(size: 22, weight: .medium))
-                        .foregroundColor(Color("PrimaryText"))
-                        .padding(.top, 60)
+                    // Letter pronunciation header
+                    VStack(spacing: 6) {
+                        Text("See this letter in words")
+                            .font(.system(size: 22, weight: .medium))
+                            .foregroundColor(Color("PrimaryText"))
+                        
+                        HStack(spacing: 8) {
+                            Text(letter.transliteration)
+                                .font(.system(size: 16, weight: .light))
+                                .foregroundColor(Color("MutedText"))
+                            
+                            Button {
+                                speak(letter.pronunciation)
+                            } label: {
+                                Image(systemName: "speaker.wave.2.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(Color("AccentSaffron"))
+                                    .padding(7)
+                                    .background(Color("AccentSaffron").opacity(0.12))
+                                    .clipShape(Circle())
+                            }
+                        }
+                    }
+                    .padding(.top, 60)
                     
                     ForEach(letter.exampleWords) { word in
                         
                         VStack(alignment: .leading, spacing: 12) {
                             
-                            HighlightedWordView(
-                                word: word.tamil,
-                                highlight: letter.character
-                            )
+                            HStack {
+                                HighlightedWordView(
+                                    word: word.tamil,
+                                    highlight: letter.character
+                                )
+                                
+                                Spacer()
+                                
+                                Button {
+                                    speak(word.tamil)
+                                } label: {
+                                    Image(systemName: "speaker.wave.2.fill")
+                                        .font(.system(size: 14))
+                                        .foregroundColor(Color("AccentSaffron"))
+                                        .padding(8)
+                                        .background(Color("AccentSaffron").opacity(0.12))
+                                        .clipShape(Circle())
+                                }
+                            }
                             
                             Text(word.english)
                                 .font(.system(size: 16, weight: .medium))
@@ -57,6 +95,14 @@ struct WordsView: View {
             }
         }
         .navigationTitle("Words")
+    }
+    
+    func speak(_ text: String) {
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN")
+            ?? AVSpeechSynthesisVoice(language: "en-IN")
+        utterance.rate = 0.4
+        synthesizer.speak(utterance)
     }
 }
 

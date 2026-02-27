@@ -6,11 +6,14 @@
 //
 
 import SwiftUI
+import AVFoundation
 
 struct PracticeView: View {
     
     let letters: [TamilLetter]
     @State var currentIndex: Int
+    
+    @State private var synthesizer = AVSpeechSynthesizer()
     
     var letter: TamilLetter {
         letters[currentIndex]
@@ -35,9 +38,22 @@ struct PracticeView: View {
                         .font(.system(size: 120, weight: .medium))
                         .foregroundColor(Color("AccentSaffron"))
                     
-                    Text(letter.transliteration)
-                        .font(.system(size: 20, weight: .light))
-                        .foregroundColor(Color("MutedText"))
+                    HStack(spacing: 10) {
+                        Text(letter.transliteration)
+                            .font(.system(size: 20, weight: .light))
+                            .foregroundColor(Color("MutedText"))
+                        
+                        Button {
+                            speak(letter.pronunciation)
+                        } label: {
+                            Image(systemName: "speaker.wave.2.fill")
+                                .font(.system(size: 16))
+                                .foregroundColor(Color("AccentSaffron"))
+                                .padding(8)
+                                .background(Color("AccentSaffron").opacity(0.12))
+                                .clipShape(Circle())
+                        }
+                    }
                 }
                 .padding(.top, 60)
                 
@@ -97,5 +113,13 @@ struct PracticeView: View {
         } else {
             dismiss()
         }
+    }
+    
+    func speak(_ text: String) {
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN")
+            ?? AVSpeechSynthesisVoice(language: "en-IN")
+        utterance.rate = 0.4
+        synthesizer.speak(utterance)
     }
 }

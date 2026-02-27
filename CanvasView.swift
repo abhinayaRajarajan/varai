@@ -17,7 +17,7 @@ struct CanvasView: UIViewRepresentable {
     func makeUIView(context: Context) -> PKCanvasView {
         canvasView.drawingPolicy = .anyInput
         canvasView.backgroundColor = .clear
-        canvasView.tool = PKInkingTool(.pen, color: .label, width: 8)
+        canvasView.tool = PKInkingTool(.pen, color: UIColor(red: 0, green: 0, blue: 0, alpha: 0.8), width: 10)
         return canvasView
     }
     
