@@ -61,9 +61,11 @@ class StrokeAnimator: ObservableObject {
                 completedStrokes.append(stroke)
                 currentDrawing = PKDrawing(strokes: completedStrokes)
                 
-                // Pause between strokes
-                if Task.isCancelled { return }
-                try? await Task.sleep(for: .milliseconds(600))
+                // Pause between strokes (skip after last stroke)
+                if completedStrokes.count < strokes.count {
+                    if Task.isCancelled { return }
+                    try? await Task.sleep(for: .milliseconds(600))
+                }
             }
             
             isAnimating = false

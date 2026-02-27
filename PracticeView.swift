@@ -33,6 +33,12 @@ struct PracticeView: View {
     @State private var canvasSize: CGSize = .zero
     @State private var hasShownWatch = false
     
+    // Celebration / accuracy
+    @State private var showCelebration = false
+    @State private var accuracyScore: Double = 0
+    @State private var userDrawingImage: UIImage?
+    @State private var lowAccuracyMessage: String?
+    
     // For saving strokes (temporary — remove after recording all letters)
     @State private var canvasViewRef: PKCanvasView?
     @State private var showSavedConfirmation = false
@@ -130,6 +136,22 @@ struct PracticeView: View {
                     .padding(.bottom, 20)
             }
             
+            // Low accuracy nudge (inline, below canvas area)
+            if let msg = lowAccuracyMessage {
+                VStack {
+                    Spacer()
+                    Text(msg)
+                        .font(.system(size: 15, weight: .light))
+                        .foregroundColor(Color("AccentSaffron"))
+                        .italic()
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 12)
+                        .background(Color("CardSurface").cornerRadius(16))
+                        .padding(.bottom, 80)
+                }
+                .transition(.opacity)
+            }
+            
             // Save confirmation overlay
             if showSavedConfirmation {
                 VStack {
@@ -144,8 +166,27 @@ struct PracticeView: View {
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
+            
+            // Celebration overlay
+            if showCelebration {
+                CelebrationOverlay(
+                    letter: letter,
+                    accuracy: accuracyScore,
+                    userDrawingImage: userDrawingImage,
+                    onContinue: {
+                        showCelebration = false
+                        advanceToNextLetter()
+                    },
+                    onTryAgain: {
+                        showCelebration = false
+                        clearCanvasTrigger = true
+                    }
+                )
+                .transition(.opacity.combined(with: .scale(scale: 0.9)))
+            }
         }
         .navigationTitle(letter.character)
+        .toolbar(showCelebration ? .hidden : .visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 NavigationLink {
@@ -154,6 +195,7 @@ struct PracticeView: View {
                     Image(systemName: "book.fill")
                         .foregroundColor(Color("AccentSaffron"))
                 }
+                .disabled(showCelebration)
             }
         }
         .onChange(of: currentIndex) { _ in
@@ -320,6 +362,55 @@ struct PracticeView: View {
     }
     
     func goToNextLetter() {
+        // If user has drawn something in practicing mode, check accuracy
+        if let canvas = canvasViewRef,
+           !canvas.drawing.strokes.isEmpty,
+           practiceMode == .practicing {
+            checkAccuracyAndCelebrate()
+        } else {
+            advanceToNextLetter()
+        }
+    }
+    
+    private func checkAccuracyAndCelebrate() {
+        guard let canvas = canvasViewRef, canvasSize != .zero else { return }
+        
+        let userDrawing = canvas.drawing
+        
+        // Capture user's drawing as image
+        userDrawingImage = StrokeAccuracyChecker.captureDrawingImage(
+            drawing: userDrawing, canvasSize: canvasSize
+        )
+        
+        // Check accuracy against saved reference
+        if let refDrawing = StrokeDataManager.load(for: letter.character, targetSize: canvasSize) {
+            accuracyScore = StrokeAccuracyChecker.calculateAccuracy(
+                userDrawing: userDrawing,
+                referenceDrawing: refDrawing,
+                canvasSize: canvasSize
+            )
+            print("Accuracy for \(letter.character): \(Int(accuracyScore * 100))%")
+        } else {
+            // No reference — give full marks
+            accuracyScore = 1.0
+        }
+        
+        if accuracyScore >= 0.5 {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                showCelebration = true
+            }
+        } else {
+            // Low accuracy: gentle nudge, no overlay
+            withAnimation(.easeInOut(duration: 0.3)) {
+                lowAccuracyMessage = "Try tracing closer to the guide"
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                withAnimation { lowAccuracyMessage = nil }
+            }
+        }
+    }
+    
+    private func advanceToNextLetter() {
         if currentIndex < letters.count - 1 {
             currentIndex += 1
             clearCanvasTrigger = true

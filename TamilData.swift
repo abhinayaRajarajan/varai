@@ -379,3 +379,38 @@ let culturalMilestones: [String] = [
     "Every Tamil letter has an exact, unchanging pronunciation. What you see is always what you hear.",
     "The Tolkāppiyam, Tamil's oldest grammar text, was written before 300 BCE and is still studied today."
 ]
+
+// MARK: - Per-Letter Facts (for celebration overlay)
+
+let letterFacts: [String: String] = [
+    "அ": "அ is the first letter of Tamil script and the first sound a human mouth naturally makes. Tamil grammarians called it the mother of all letters.",
+    "ஆ": "ஆ is the sound of wonder — the elongated breath of awe. In Tamil poetry it often appears as an exclamation of beauty or longing.",
+    "இ": "இ represents the short 'i' sound found in the word இசை — music. Tamil classical music traditions are among the oldest in the world.",
+    "ஈ": "ஈகை, generosity, begins with ஈ. Ancient Tamil ethics placed giving above all other virtues.",
+    "உ": "உயிர் — the Tamil word for soul and for vowels — begins with உ. Breath and life share the same root in Tamil thought.",
+    "ஊ": "ஊர் means hometown in Tamil. Tamil identity is deeply rooted in one's place of origin — a connection that spans generations.",
+    "எ": "எழுத்து — the Tamil word for letter and for writing itself — begins with எ. You are practicing the very act this word describes.",
+    "ஏ": "ஏடு means manuscript — the palm leaf books that carried Tamil knowledge across centuries. This letter lives in that word.",
+    "ஐ": "ஐந்து means five — and five landscapes defined all of classical Tamil poetry. Mountains, forests, fields, coasts, and wastelands each had their own mood.",
+    "ஒ": "ஒளி means light. Tamil Bhakti poets wrote of divine light using this letter — a tradition stretching back over a thousand years.",
+    "ஓ": "ஓலை — the palm leaf this script was first written on — begins with ஓ. Every curve you traced exists because of that leaf.",
+    "ஔ": "ஔவை was one of Tamil's greatest poets — a woman whose wisdom shaped Tamil moral thought for generations. Her name begins here.",
+    "க்": "க் begins கடல் — the sea. Ancient Tamil merchants sailed as far as Rome. The sea was their highway.",
+    "ங்": "ங் is one of the rarest sounds in world languages. Tamil preserves it perfectly in words like தங்கம் — gold.",
+    "ச்": "ச் begins சொல் — word. Tamil grammarians spent centuries perfecting the science of words and sounds.",
+    "ஞ்": "ஞானம் — wisdom — begins with ஞ். Tamil Siddha philosophers pursued this wisdom through science, medicine, and poetry.",
+    "ட்": "ட் appears in பட்டு — silk. Tamil silk weaving traditions have existed for over two thousand years.",
+    "ண்": "மண் — earth — begins with ண். For Tamil farmers, the earth was sacred. Agriculture was a spiritual practice.",
+    "த்": "த் begins தமிழ் — the language itself. You are learning to write the name of what you are writing in.",
+    "ந்": "நட்பு — friendship — contains ந். Sangam poets wrote entire anthologies about the bonds between friends.",
+    "ப்": "ப் begins பாடல் — song. Tamil classical music Carnatic tradition uses this letter in some of its most beautiful compositions.",
+    "ம்": "மழை — rain — begins with ம். Rain is celebrated as life itself in Tamil culture. Poets wrote of waiting for the monsoon like waiting for a lover.",
+    "ய்": "யாழ் — the ancient Tamil lute — begins with ய். This instrument was played in the royal courts of ancient Tamil kingdoms.",
+    "ர்": "ர் appears in அரசு — kingdom. The three great Tamil kingdoms — Chola, Chera, Pandya — shaped South Asian history for centuries.",
+    "ல்": "கலை — art — contains ல். Tamil arts encompass music, dance, sculpture, poetry, and architecture spanning millennia.",
+    "வ்": "வாழ்க்கை — life — begins with வ். Tamil literature celebrates life in all its fullness, from love to loss to liberation.",
+    "ழ்": "The zh sound in ழ் exists in almost no other language on earth. It is considered Tamil's most unique gift to world linguistics.",
+    "ள்": "விளக்கு — lamp — contains ள். The lamp is sacred in Tamil homes. It is lit at dawn and dusk as an act of devotion.",
+    "ற்": "பறவை — bird — contains ற். In classical Tamil love poetry, birds carried messages between separated lovers.",
+    "ன்": "தென்றல் — the southern breeze — contains ன். Tamil poets wrote of this gentle wind as a messenger of longing."
+]
