@@ -164,6 +164,17 @@ let tamilVowels: [TamilLetter] = [
             TamilWord(tamil: "ஔவியம்", english: "Envy", culturalNote: "Tamil ethics warned strongly against this")
         ],
         type: .vowel
+    ),
+    TamilLetter(
+        character: "ஃ",
+        transliteration: "ak",
+        pronunciation: "ak",
+        exampleWords: [
+            TamilWord(tamil: "எஃகு", english: "Steel", culturalNote: "One of the very few modern words that still uses ஃ"),
+            TamilWord(tamil: "மஃகான்", english: "Ancient place name", culturalNote: "Found in classical Tamil literature and inscriptions"),
+            TamilWord(tamil: "ஃ", english: "Aytham", culturalNote: "This character is unique to Tamil — found in no other script on earth")
+        ],
+        type: .vowel
     )
 ]
 
@@ -412,5 +423,6 @@ let letterFacts: [String: String] = [
     "ழ்": "The zh sound in ழ் exists in almost no other language on earth. It is considered Tamil's most unique gift to world linguistics.",
     "ள்": "விளக்கு — lamp — contains ள். The lamp is sacred in Tamil homes. It is lit at dawn and dusk as an act of devotion.",
     "ற்": "பறவை — bird — contains ற். In classical Tamil love poetry, birds carried messages between separated lovers.",
-    "ன்": "தென்றல் — the southern breeze — contains ன். Tamil poets wrote of this gentle wind as a messenger of longing."
+    "ன்": "தென்றல் — the southern breeze — contains ன். Tamil poets wrote of this gentle wind as a messenger of longing.",
+    "ஃ": "ஃ is found in almost no modern Tamil words — yet it completes the script. Ancient Tamil inscriptions used it to mark a unique breath sound found nowhere else on earth.",
 ]

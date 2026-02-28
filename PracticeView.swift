@@ -271,6 +271,15 @@ struct PracticeView: View {
                         .font(.system(size: 15))
                 }
                 .foregroundColor(Color("AccentSaffron").opacity(0.7))
+                
+                // TEMPORARY: Export all stroke files — remove after bundling
+                Button {
+                    exportAllStrokes()
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 15))
+                }
+                .foregroundColor(Color("AccentSaffron").opacity(0.7))
             }
         }
         .foregroundColor(Color("PrimaryText"))
@@ -416,6 +425,28 @@ struct PracticeView: View {
             clearCanvasTrigger = true
         } else {
             dismiss()
+        }
+    }
+    
+    // TEMPORARY: Export all stroke data files via share sheet
+    private func exportAllStrokes() {
+        let files = StrokeDataManager.allDocumentsRecordings()
+        guard !files.isEmpty else {
+            print("No stroke recordings found to export")
+            return
+        }
+        print("Exporting \(files.count) stroke files:")
+        files.forEach { print("  - \($0.lastPathComponent)") }
+        
+        let activityVC = UIActivityViewController(activityItems: files, applicationActivities: nil)
+        
+        // Required for iPad — present as popover
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let rootVC = windowScene.windows.first?.rootViewController {
+            activityVC.popoverPresentationController?.sourceView = rootVC.view
+            activityVC.popoverPresentationController?.sourceRect = CGRect(x: rootVC.view.bounds.midX, y: rootVC.view.bounds.midY, width: 0, height: 0)
+            activityVC.popoverPresentationController?.permittedArrowDirections = []
+            rootVC.present(activityVC, animated: true)
         }
     }
     
