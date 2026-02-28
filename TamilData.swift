@@ -159,7 +159,7 @@ let tamilVowels: [TamilLetter] = [
         transliteration: "ow",
         pronunciation: "ow",
         exampleWords: [
-            TamilWord(tamil: "ஔவை", english: "Avvaiyar", culturalNote: "A legendary Tamil poet whose wisdom shaped generations"),
+            TamilWord(tamil: "ஔவையார்", english: "Avvaiyar", culturalNote: "A legendary Tamil poet whose wisdom shaped generations"),
             TamilWord(tamil: "ஔடதம்", english: "Medicine", culturalNote: "Tamil Siddha medicine is one of the world's oldest systems"),
             TamilWord(tamil: "ஔவியம்", english: "Envy", culturalNote: "Tamil ethics warned strongly against this")
         ],

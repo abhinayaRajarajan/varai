@@ -98,7 +98,7 @@ struct WordsView: View {
     }
     
     func speakLetter(_ letter: TamilLetter) {
-        let hasTamilVoice = AVSpeechSynthesisVoice(language: "ta-IN") != nil
+        let hasTamilVoice = AVSpeechSynthesisVoice.speechVoices().contains { $0.language.hasPrefix("ta") }
         
         let utterance: AVSpeechUtterance
         if hasTamilVoice {
@@ -113,8 +113,13 @@ struct WordsView: View {
     }
     
     func speak(_ text: String) {
+        let hasTamilVoice = AVSpeechSynthesisVoice.speechVoices().contains { $0.language.hasPrefix("ta") }
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN") ?? AVSpeechSynthesisVoice(language: "en-IN")
+        if hasTamilVoice {
+            utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN")
+        } else {
+            utterance.voice = AVSpeechSynthesisVoice(language: "en-IN")
+        }
         utterance.rate = 0.4
         synthesizer.speak(utterance)
     }

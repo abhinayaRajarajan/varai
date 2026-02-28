@@ -44,7 +44,7 @@ struct HomeView: View {
                 // Cards
                 HStack(spacing: 20) {
                     
-                    NavigationLink(destination: LetterGridView(letters: tamilVowels, title: "உயிர் — Vowels")) {
+                    NavigationLink(destination: LetterGridView(letters: tamilVowels, title: "Vowels - உயிர்")) {
                         LetterCategoryCard(
                             tamilTitle: "உயிர்",
                             englishTitle: "Vowels",
@@ -54,7 +54,7 @@ struct HomeView: View {
                     }
                     .buttonStyle(PlainButtonStyle())
                     
-                    NavigationLink(destination: LetterGridView(letters: tamilConsonants, title: "மெய் — Consonants")) {
+                    NavigationLink(destination: LetterGridView(letters: tamilConsonants, title: "Consonants - மெய்")) {
                         LetterCategoryCard(
                             tamilTitle: "மெய்",
                             englishTitle: "Consonants",
