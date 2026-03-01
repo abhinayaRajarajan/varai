@@ -19,29 +19,26 @@ struct HomeView: View {
             
             VStack(alignment: .leading, spacing: 0) {
                 
-                // Top bar
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
+                        Text("Varai")
+                            .font(.system(size: 25, weight: .medium))
+                            .foregroundColor(Color("AccentSaffron"))
                         Text("வரை")
                             .font(.system(size: 13, weight: .light))
                             .foregroundColor(Color("AccentSaffron").opacity(0.7))
-                        Text("Varai")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(Color("AccentSaffron"))
                     }
                     Spacer()
                 }
                 .padding(.horizontal, 40)
                 .padding(.top, 48)
                 
-                // Greeting
                 Text("What will you write today?")
                     .font(.system(size: 34, weight: .light))
                     .foregroundColor(Color("PrimaryText"))
                     .padding(.horizontal, 40)
                     .padding(.top, 48)
                 
-                // Cards
                 HStack(spacing: 20) {
                     
                     NavigationLink(destination: LetterGridView(letters: tamilVowels, title: "Vowels - உயிர்")) {
@@ -69,14 +66,13 @@ struct HomeView: View {
                 
                 Spacer()
                 
-                // About link
                 HStack {
                     Spacer()
                     Button {
                         showAbout = true
                     } label: {
                         Text("About Tamil Script")
-                            .font(.system(size: 14, weight: .light))
+                            .font(.system(size: 20, weight: .light))
                             .foregroundColor(Color("MutedText"))
                     }
                 }
@@ -90,8 +86,6 @@ struct HomeView: View {
         }
     }
 }
-
-// MARK: - Category Card
 
 struct LetterCategoryCard: View {
     @State private var isPressed = false
@@ -137,32 +131,9 @@ struct LetterCategoryCard: View {
     }
 }
 
-// Animation
-
-//        .frame(height: 280)
-//        
-//        .scaleEffect(isPressed ? 0.97 : 1.0)
-//        .simultaneousGesture(
-//            DragGesture(minimumDistance: 0)
-//                .onChanged { _ in
-//                    isPressed = true
-//                }
-//                .onEnded { _ in
-//                    isPressed = false
-//                }
-//        )
-//        .animation(.spring(response: 0.25), value: isPressed)
-//    }
-//}
-
-
-
-// MARK: - About Tamil Script View
-
 struct AboutView: View {
     @Environment(\.dismiss) var dismiss
     
-    // Background letters for each section
     private let bgLetters = ["அ", "ஆ", "தமிழ்", "உ", "ந", "வ"]
     
     var body: some View {
@@ -173,7 +144,6 @@ struct AboutView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
                     
-                    // Section 1: The Origin
                     aboutSection(
                         label: "The Origin",
                         headline: "Every curve has a reason.",
@@ -181,7 +151,6 @@ struct AboutView: View {
                         bgLetter: "அ"
                     )
                     
-                    // Section 2: The Age
                     aboutSection(
                         label: "The Age",
                         headline: "2,000 years of unbroken writing.",
@@ -189,7 +158,6 @@ struct AboutView: View {
                         bgLetter: "தமிழ்"
                     )
                     
-                    // Section 3: The Structure
                     aboutSection(
                         label: "The Structure",
                         headline: "247 characters. 18 roots.",
@@ -197,10 +165,8 @@ struct AboutView: View {
                         bgLetter: "உ"
                     )
                     
-                    // Section 4: The System
                     VStack(alignment: .leading, spacing: 0) {
                         ZStack(alignment: .topLeading) {
-                            // Background letter
                             Text("ஒ")
                                 .font(.system(size: 300, weight: .medium))
                                 .foregroundColor(Color("AccentSaffron").opacity(0.03))
@@ -220,7 +186,6 @@ struct AboutView: View {
                                     .foregroundColor(Color("MutedText"))
                                     .lineSpacing(6)
                                 
-                                // Uyir + Mei = 247 visual
                                 HStack(spacing: 16) {
                                     HStack(spacing: 8) {
                                         Text("உயிர்")
@@ -275,7 +240,6 @@ struct AboutView: View {
                         }
                     }
                     
-                    // Section 5: The Sound
                     aboutSection(
                         label: "The Sound",
                         headline: "What you see is what you hear.",
@@ -283,7 +247,6 @@ struct AboutView: View {
                         bgLetter: "ந"
                     )
                     
-                    // CTA: Start Writing
                     VStack(spacing: 20) {
                         Text("Pick up your pencil.")
                             .font(.system(size: 36, weight: .medium))
@@ -313,11 +276,9 @@ struct AboutView: View {
         }
     }
     
-    // MARK: - Reusable Section
     
     private func aboutSection(label: String, headline: String, body: String, bgLetter: String) -> some View {
         ZStack(alignment: .topLeading) {
-            // Faint background letter
             Text(bgLetter)
                 .font(.system(size: 300, weight: .medium))
                 .foregroundColor(Color("AccentSaffron").opacity(0.03))

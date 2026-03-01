@@ -19,10 +19,8 @@ struct CanvasView: UIViewRepresentable {
         canvasView.drawingPolicy = .anyInput
         canvasView.backgroundColor = .clear
         
-        // Set default tool
         canvasView.tool = PKInkingTool(.pen, color: UIColor(red: 0, green: 0, blue: 0, alpha: 0.8), width: 8)
         
-        // Expose canvas instance upward
         onCanvasReady?(canvasView)
         
         return canvasView

@@ -8,8 +8,6 @@
 import SwiftUI
 import PencilKit
 
-// MARK: - Stroke Animator
-
 @MainActor
 class StrokeAnimator: ObservableObject {
     @Published var currentDrawing = PKDrawing()
@@ -34,7 +32,6 @@ class StrokeAnimator: ObservableObject {
                 let totalPoints = points.count
                 guard totalPoints > 0 else { continue }
                 
-                // Cap frames per stroke for smooth but performant animation
                 let maxFrames = 60
                 let step = max(1, totalPoints / maxFrames)
                 
@@ -57,11 +54,9 @@ class StrokeAnimator: ObservableObject {
                     try? await Task.sleep(for: .milliseconds(50))
                 }
                 
-                // Ensure the complete stroke is rendered
                 completedStrokes.append(stroke)
                 currentDrawing = PKDrawing(strokes: completedStrokes)
                 
-                // Pause between strokes (skip after last stroke)
                 if completedStrokes.count < strokes.count {
                     if Task.isCancelled { return }
                     try? await Task.sleep(for: .milliseconds(600))
@@ -79,8 +74,6 @@ class StrokeAnimator: ObservableObject {
         animationComplete = false
     }
 }
-
-// MARK: - Replay Canvas (Non-Interactive)
 
 struct ReplayCanvasView: UIViewRepresentable {
     let drawing: PKDrawing

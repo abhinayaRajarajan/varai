@@ -11,9 +11,9 @@ import Foundation
 
 struct TamilLetter: Identifiable {
     let id = UUID()
-    let character: String        // The actual Tamil character
-    let transliteration: String  // English pronunciation guide
-    let pronunciation: String    // What AVSpeechSynthesizer will say
+    let character: String
+    let transliteration: String
+    let pronunciation: String
     let exampleWords: [TamilWord]
     let type: LetterType
 }
@@ -25,12 +25,10 @@ enum LetterType {
 
 struct TamilWord: Identifiable {
     let id = UUID()
-    let tamil: String       // Tamil script
-    let english: String     // English meaning
-    let culturalNote: String // Short cultural context
+    let tamil: String
+    let english: String
+    let culturalNote: String
 }
-
-// MARK: - Vowel Data (Uyir - 12 letters)
 
 let tamilVowels: [TamilLetter] = [
     TamilLetter(
@@ -177,8 +175,6 @@ let tamilVowels: [TamilLetter] = [
         type: .vowel
     )
 ]
-
-// MARK: - Consonant Data (Mei - All 18 pure form letters)
 
 let tamilConsonants: [TamilLetter] = [
     TamilLetter(
@@ -381,8 +377,6 @@ let tamilConsonants: [TamilLetter] = [
     )
 ]
 
-// MARK: - Cultural Milestone Facts
-
 let culturalMilestones: [String] = [
     "Tamil letters are rounded because they were written on palm leaves — straight lines would tear the surface.",
     "Tamil is one of the world's oldest living languages, with a literary tradition spanning over 2,000 years.",
@@ -390,8 +384,6 @@ let culturalMilestones: [String] = [
     "Every Tamil letter has an exact, unchanging pronunciation. What you see is always what you hear.",
     "The Tolkāppiyam, Tamil's oldest grammar text, was written before 300 BCE and is still studied today."
 ]
-
-// MARK: - Per-Letter Facts (for celebration overlay)
 
 let letterFacts: [String: String] = [
     "அ": "அ is the first letter of Tamil script and the first sound a human mouth naturally makes. Tamil grammarians called it the mother of all letters.",

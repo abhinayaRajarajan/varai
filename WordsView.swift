@@ -22,7 +22,6 @@ struct WordsView: View {
             ScrollView {
                 VStack(spacing: 40) {
                     
-                    // Letter pronunciation header
                     VStack(spacing: 6) {
                         Text("See this letter in words")
                             .font(.system(size: 22, weight: .medium))

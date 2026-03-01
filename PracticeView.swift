@@ -23,7 +23,6 @@ struct PracticeView: View {
     @State private var clearCanvasTrigger = false
     @State private var showGuide = true
     
-    // Stroke replay
     enum PracticeMode {
         case watching
         case practicing
@@ -33,15 +32,12 @@ struct PracticeView: View {
     @State private var canvasSize: CGSize = .zero
     @State private var hasShownWatch = false
     
-    // Celebration / accuracy
     @State private var showCelebration = false
     @State private var accuracyScore: Double = 0
     @State private var userDrawingImage: UIImage?
     @State private var lowAccuracyMessage: String?
     
-    // For saving strokes (temporary — remove after recording all letters)
     @State private var canvasViewRef: PKCanvasView?
-    @State private var showSavedConfirmation = false
     
     @Environment(\.dismiss) var dismiss
     
@@ -52,7 +48,6 @@ struct PracticeView: View {
             
             VStack(spacing: 40) {
                 
-                // Letter Header
                 VStack(spacing: 10) {
                     Text(letter.character)
                         .font(.system(size: 120, weight: .medium))
@@ -76,11 +71,9 @@ struct PracticeView: View {
                 }
                 .padding(.top, 60)
                 
-                // Canvas with overlay toolbar
                 ZStack(alignment: .bottom) {
                     ZStack {
-                        // Faint guide
-                        if practiceMode == .watching || showGuide {
+                        if practiceMode == .practicing && showGuide {
                             GeometryReader { geo in
                                 Text(letter.character)
                                     .font(.system(size: geo.size.height * 0.7))
@@ -104,7 +97,6 @@ struct PracticeView: View {
                         }
                     }
                     
-                    // Canvas overlay toolbar
                     canvasToolbar
                         .padding(.horizontal, 16)
                         .padding(.bottom, 12)
@@ -128,15 +120,28 @@ struct PracticeView: View {
                 .cornerRadius(24)
                 .padding(.horizontal, 40)
                 
+                if practiceMode == .practicing {
+                    Button {
+                        checkAccuracyAndCelebrate()
+                    } label: {
+                        Text("Check")
+                            .font(.system(size: 17, weight: .semibold))
+                        
+                            .foregroundColor(.black)
+                            .padding(.horizontal, 36)
+                            .padding(.vertical, 14)
+                            .background(Color("AccentSaffron"))
+                            .cornerRadius(16)
+                    }
+                }
+                
                 Spacer()
                 
-                // Navigation: Previous / Next — far from canvas
                 navigationButtons
                     .padding(.horizontal, 40)
                     .padding(.bottom, 20)
             }
             
-            // Low accuracy nudge (inline, below canvas area)
             if let msg = lowAccuracyMessage {
                 VStack {
                     Spacer()
@@ -152,22 +157,6 @@ struct PracticeView: View {
                 .transition(.opacity)
             }
             
-            // Save confirmation overlay
-            if showSavedConfirmation {
-                VStack {
-                    Spacer()
-                    Text("Stroke Saved ✓")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 12)
-                        .background(Color("AccentSaffron").cornerRadius(20))
-                        .padding(.bottom, 100)
-                }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-            
-            // Celebration overlay
             if showCelebration {
                 CelebrationOverlay(
                     letter: letter,
@@ -205,12 +194,9 @@ struct PracticeView: View {
         }
     }
     
-    // MARK: - Canvas Overlay Toolbar
-    
     private var canvasToolbar: some View {
         HStack(spacing: 20) {
             if practiceMode == .watching {
-                // Watching mode controls
                 Button {
                     startWatchingIfAvailable()
                 } label: {
@@ -221,7 +207,6 @@ struct PracticeView: View {
                             .font(.system(size: 14, weight: .medium))
                     }
                 }
-                .disabled(!animator.animationComplete)
                 
                 Button {
                     practiceMode = .practicing
@@ -236,10 +221,8 @@ struct PracticeView: View {
                     }
                 }
                 .foregroundColor(Color("AccentSaffron"))
-                .disabled(!animator.animationComplete)
                 
             } else {
-                // Practicing mode controls
                 Button {
                     showGuide.toggle()
                 } label: {
@@ -262,24 +245,6 @@ struct PracticeView: View {
                     Image(systemName: "arrow.counterclockwise")
                         .font(.system(size: 15))
                 }
-                
-                // TEMPORARY: Save button — remove after recording all letters
-                Button {
-                    saveCurrentStroke()
-                } label: {
-                    Image(systemName: "square.and.arrow.down")
-                        .font(.system(size: 15))
-                }
-                .foregroundColor(Color("AccentSaffron").opacity(0.7))
-                
-                // TEMPORARY: Export all stroke files — remove after bundling
-                Button {
-                    exportAllStrokes()
-                } label: {
-                    Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 15))
-                }
-                .foregroundColor(Color("AccentSaffron").opacity(0.7))
             }
         }
         .foregroundColor(Color("PrimaryText"))
@@ -287,11 +252,7 @@ struct PracticeView: View {
         .padding(.vertical, 10)
         .background(.ultraThinMaterial)
         .cornerRadius(20)
-        .opacity(practiceMode == .watching && !animator.animationComplete ? 0.4 : 1.0)
-        .animation(.easeInOut(duration: 0.3), value: animator.animationComplete)
     }
-    
-    // MARK: - Bottom Navigation
     
     private var navigationButtons: some View {
         HStack {
@@ -322,8 +283,6 @@ struct PracticeView: View {
         }
     }
     
-    // MARK: - Actions
-    
     private func startWatchingIfAvailable() {
         guard canvasSize != .zero else { return }
         
@@ -342,43 +301,9 @@ struct PracticeView: View {
         }
     }
     
-    // TEMPORARY: Remove after recording all letters
-    private func saveCurrentStroke() {
-        print("Save tapped — canvasViewRef: \(canvasViewRef != nil), canvasSize: \(canvasSize)")
-        guard let canvas = canvasViewRef, canvasSize != .zero else {
-            print("Save failed: canvasViewRef is nil or canvasSize is zero")
-            return
-        }
-        let drawing = canvas.drawing
-        print("Drawing has \(drawing.strokes.count) strokes")
-        
-        guard !drawing.strokes.isEmpty else {
-            print("Save failed: no strokes drawn")
-            return
-        }
-        
-        StrokeDataManager.save(drawing: drawing, canvasSize: canvasSize, for: letter.character)
-        print("Saved stroke for \(letter.character)")
-        
-        withAnimation(.easeInOut(duration: 0.3)) {
-            showSavedConfirmation = true
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            withAnimation(.easeInOut(duration: 0.3)) {
-                showSavedConfirmation = false
-            }
-        }
-    }
     
     func goToNextLetter() {
-        // If user has drawn something in practicing mode, check accuracy
-        if let canvas = canvasViewRef,
-           !canvas.drawing.strokes.isEmpty,
-           practiceMode == .practicing {
-            checkAccuracyAndCelebrate()
-        } else {
-            advanceToNextLetter()
-        }
+        advanceToNextLetter()
     }
     
     private func checkAccuracyAndCelebrate() {
@@ -386,12 +311,10 @@ struct PracticeView: View {
         
         let userDrawing = canvas.drawing
         
-        // Capture user's drawing as image
         userDrawingImage = StrokeAccuracyChecker.captureDrawingImage(
             drawing: userDrawing, canvasSize: canvasSize
         )
         
-        // Check accuracy against saved reference
         if let refDrawing = StrokeDataManager.load(for: letter.character, targetSize: canvasSize) {
             accuracyScore = StrokeAccuracyChecker.calculateAccuracy(
                 userDrawing: userDrawing,
@@ -400,7 +323,6 @@ struct PracticeView: View {
             )
             print("Accuracy for \(letter.character): \(Int(accuracyScore * 100))%")
         } else {
-            // No reference — give full marks
             accuracyScore = 1.0
         }
         
@@ -409,7 +331,6 @@ struct PracticeView: View {
                 showCelebration = true
             }
         } else {
-            // Low accuracy: gentle nudge, no overlay
             withAnimation(.easeInOut(duration: 0.3)) {
                 lowAccuracyMessage = "Try tracing closer to the guide"
             }
@@ -428,38 +349,16 @@ struct PracticeView: View {
         }
     }
     
-    // TEMPORARY: Export all stroke data files via share sheet
-    private func exportAllStrokes() {
-        let files = StrokeDataManager.allDocumentsRecordings()
-        guard !files.isEmpty else {
-            print("No stroke recordings found to export")
-            return
-        }
-        print("Exporting \(files.count) stroke files:")
-        files.forEach { print("  - \($0.lastPathComponent)") }
-        
-        let activityVC = UIActivityViewController(activityItems: files, applicationActivities: nil)
-        
-        // Required for iPad — present as popover
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let rootVC = windowScene.windows.first?.rootViewController {
-            activityVC.popoverPresentationController?.sourceView = rootVC.view
-            activityVC.popoverPresentationController?.sourceRect = CGRect(x: rootVC.view.bounds.midX, y: rootVC.view.bounds.midY, width: 0, height: 0)
-            activityVC.popoverPresentationController?.permittedArrowDirections = []
-            rootVC.present(activityVC, animated: true)
-        }
-    }
+    
     
     func speakLetter(_ letter: TamilLetter) {
         let hasTamilVoice = AVSpeechSynthesisVoice.speechVoices().contains { $0.language.hasPrefix("ta") }
         
         let utterance: AVSpeechUtterance
         if hasTamilVoice {
-            // Tamil voice available — speak the actual Tamil character
             utterance = AVSpeechUtterance(string: letter.character)
             utterance.voice = AVSpeechSynthesisVoice(language: "ta-IN")
         } else {
-            // No Tamil voice — speak the English transliteration
             utterance = AVSpeechUtterance(string: letter.pronunciation)
             utterance.voice = AVSpeechSynthesisVoice(language: "en-IN")
         }

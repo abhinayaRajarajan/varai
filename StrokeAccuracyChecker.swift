@@ -10,19 +10,16 @@ import PencilKit
 
 enum StrokeAccuracyChecker {
     
-    /// Compare user's drawing against reference. Returns 0.0–1.0 accuracy.
     static func calculateAccuracy(
         userDrawing: PKDrawing,
         referenceDrawing: PKDrawing,
         canvasSize: CGSize
     ) -> Double {
-        let scale: CGFloat = 0.25 // quarter-res for performance
+        let scale: CGFloat = 0.25
         let renderRect = CGRect(origin: .zero, size: canvasSize)
         
-        // Create thick tolerance zone from reference
         let thickDrawing = thickenDrawing(referenceDrawing, strokeWidth: 20)
         
-        // Render both to images
         let referenceImage = thickDrawing.image(from: renderRect, scale: scale)
         let userImage = userDrawing.image(from: renderRect, scale: scale)
         
@@ -31,15 +28,11 @@ enum StrokeAccuracyChecker {
         return comparePixels(user: userImage, reference: referenceImage)
     }
     
-    /// Capture user's drawing as a UIImage for display
     static func captureDrawingImage(drawing: PKDrawing, canvasSize: CGSize) -> UIImage {
         let rect = CGRect(origin: .zero, size: canvasSize)
         return drawing.image(from: rect, scale: 1.0)
     }
     
-    // MARK: - Private
-    
-    /// Re-create drawing with thicker strokes for tolerance zone
     private static func thickenDrawing(_ drawing: PKDrawing, strokeWidth: CGFloat) -> PKDrawing {
         let thickStrokes = drawing.strokes.map { stroke in
             let points = Array(stroke.path)
@@ -60,7 +53,6 @@ enum StrokeAccuracyChecker {
         return PKDrawing(strokes: thickStrokes)
     }
     
-    /// Compare pixel overlap between user drawing and reference tolerance zone
     private static func comparePixels(user: UIImage, reference: UIImage) -> Double {
         guard let userCG = user.cgImage, let refCG = reference.cgImage else { return 0.0 }
         
@@ -79,8 +71,8 @@ enum StrokeAccuracyChecker {
         let bitmapInfo = CGImageAlphaInfo.premultipliedLast.rawValue
         
         guard let userCtx = CGContext(data: &userData, width: width, height: height,
-                                       bitsPerComponent: 8, bytesPerRow: bytesPerRow,
-                                       space: colorSpace, bitmapInfo: bitmapInfo),
+                                      bitsPerComponent: 8, bytesPerRow: bytesPerRow,
+                                      space: colorSpace, bitmapInfo: bitmapInfo),
               let refCtx = CGContext(data: &refData, width: width, height: height,
                                      bitsPerComponent: 8, bytesPerRow: bytesPerRow,
                                      space: colorSpace, bitmapInfo: bitmapInfo) else {
@@ -95,7 +87,6 @@ enum StrokeAccuracyChecker {
         var totalUserPixels = 0
         let alphaThreshold: UInt8 = 30
         
-        // Check alpha channel (every 4th byte)
         for i in stride(from: 3, to: totalBytes, by: bytesPerPixel) {
             if userData[i] > alphaThreshold {
                 totalUserPixels += 1

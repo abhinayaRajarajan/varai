@@ -22,7 +22,6 @@ struct LaunchView: View {
                 
                 Spacer()
                 
-                // Saffron glow behind title
                 ZStack {
                     Circle()
                         .fill(Color("AccentSaffron").opacity(0.08))

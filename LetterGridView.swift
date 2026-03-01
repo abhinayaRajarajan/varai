@@ -20,7 +20,6 @@ struct LetterGridView: View {
             
             VStack(alignment: .leading, spacing: 0) {
                 
-                // Title
                 Text(title)
                     .font(.system(size: 28, weight: .light))
                     .foregroundColor(Color("PrimaryText"))
@@ -28,7 +27,6 @@ struct LetterGridView: View {
                     .padding(.top, 24)
                     .padding(.bottom, 24)
                 
-                // Grid
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(letters) { letter in
@@ -53,8 +51,6 @@ struct LetterGridView: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
-
-// MARK: - Letter Tile
 
 struct LetterTile: View {
     

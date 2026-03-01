@@ -17,13 +17,10 @@ struct StrokeRecording: Codable {
 
 enum StrokeDataManager {
     
-    // MARK: - File Paths
-    
     private static var documentsDirectory: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
     
-    // Map Tamil characters to safe ASCII filenames
     private static let fileNameMap: [String: String] = [
         "அ": "stroke_a", "ஆ": "stroke_aa", "இ": "stroke_e", "ஈ": "stroke_ee",
         "உ": "stroke_u", "ஊ": "stroke_uu", "எ": "stroke_ye", "ஏ": "stroke_yae",
@@ -43,8 +40,6 @@ enum StrokeDataManager {
         documentsDirectory.appendingPathComponent("\(safeName(for: character)).strokedata")
     }
     
-    // MARK: - Load from embedded Base64 data (pre-recorded, shipped with app)
-    
     private static func loadFromEmbedded(for character: String) -> Data? {
         guard let base64String = embeddedStrokeData[character],
               let data = Data(base64Encoded: base64String) else {
@@ -52,8 +47,6 @@ enum StrokeDataManager {
         }
         return data
     }
-    
-    // MARK: - Save (to Documents — used during recording)
     
     static func save(drawing: PKDrawing, canvasSize: CGSize, for character: String) {
         let recording = StrokeRecording(
@@ -69,11 +62,8 @@ enum StrokeDataManager {
         }
     }
     
-    // MARK: - Load (embedded first, then Documents)
     
     static func load(for character: String, targetSize: CGSize) -> PKDrawing? {
-        // 1. Check embedded data first (pre-recorded, shipped with app)
-        // 2. Fall back to Documents directory (recorded at runtime)
         let data: Data
         if let embeddedData = loadFromEmbedded(for: character) {
             data = embeddedData
@@ -99,7 +89,6 @@ enum StrokeDataManager {
         return drawing.transformed(using: CGAffineTransform(scaleX: scaleX, y: scaleY))
     }
     
-    // MARK: - Check if recording exists (embedded or Documents)
     
     static func hasRecording(for character: String) -> Bool {
         if embeddedStrokeData[character] != nil {
@@ -107,8 +96,6 @@ enum StrokeDataManager {
         }
         return FileManager.default.fileExists(atPath: documentsFileURL(for: character).path)
     }
-    
-    // MARK: - Export (list all Documents recordings for transfer to bundle)
     
     static func allDocumentsRecordings() -> [URL] {
         let fm = FileManager.default
