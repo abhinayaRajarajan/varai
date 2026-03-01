@@ -25,10 +25,8 @@ struct CelebrationOverlay: View {
             Color.black.opacity(0.6)
                 .ignoresSafeArea()
             
-            // Centered card
             VStack(spacing: 0) {
                 
-                // Large letter with glow
                 ZStack {
                     Text(letter.character)
                         .font(.system(size: 100, weight: .medium))
@@ -39,7 +37,6 @@ struct CelebrationOverlay: View {
                 
                 Spacer().frame(height: 20)
                 
-                // Accuracy ring + message
                 VStack(spacing: 36) {
                     ZStack {
                         Circle()
@@ -72,7 +69,6 @@ struct CelebrationOverlay: View {
                 
                 Spacer().frame(height: 28)
                 
-                // Your drawing comparison
                 if let img = userDrawingImage {
                     HStack(spacing: 36) {
                         VStack(spacing: 8) {
@@ -111,7 +107,6 @@ struct CelebrationOverlay: View {
                 
                 Spacer().frame(height: 24)
                 
-                // Cultural fact
                 Text(culturalFact)
                     .font(.system(size: 14, weight: .light))
                     .foregroundColor(Color("MutedText"))
@@ -124,7 +119,6 @@ struct CelebrationOverlay: View {
                 
                 Spacer().frame(height: 32)
                 
-                // Action buttons
                 HStack(spacing: 14) {
                     if accuracy < 0.8 {
                         Button {

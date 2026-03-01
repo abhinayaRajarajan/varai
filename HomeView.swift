@@ -45,7 +45,7 @@ struct HomeView: View {
                         LetterCategoryCard(
                             tamilTitle: "உயிர்",
                             englishTitle: "Vowels",
-                            count: "12 letters",
+                            about: "Uyir (உயிர்) · Breath Letters. The foundation of every Tamil sound",
                             tooltip: "Uyir — breath letters. The foundation of every Tamil sound"
                         )
                     }
@@ -55,7 +55,7 @@ struct HomeView: View {
                         LetterCategoryCard(
                             tamilTitle: "மெய்",
                             englishTitle: "Consonants",
-                            count: "18 letters",
+                            about: "Mei (மெய்) · Body Letters. They come alive when joined with a vowel",
                             tooltip: "Mei — body letters. They come alive when joined with a vowel"
                         )
                     }
@@ -73,7 +73,7 @@ struct HomeView: View {
                     } label: {
                         Text("About Tamil Script")
                             .font(.system(size: 20, weight: .light))
-                            .foregroundColor(Color("MutedText"))
+                            .foregroundColor(Color("AccentSaffron"))
                     }
                 }
                 .padding(.horizontal, 40)
@@ -92,7 +92,7 @@ struct LetterCategoryCard: View {
     
     let tamilTitle: String
     let englishTitle: String
-    let count: String
+    let about: String
     let tooltip: String
     
     var body: some View {
@@ -115,12 +115,12 @@ struct LetterCategoryCard: View {
                 
                 Spacer()
                 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 12) {
                     Text(englishTitle)
                         .font(.system(size: 30, weight: .semibold))
                         .foregroundColor(Color("PrimaryText"))
-                    Text(count)
-                        .font(.system(size: 20, weight: .light))
+                    Text(about)
+                        .font(.system(size: 17, weight: .light))
                         .foregroundColor(Color("MutedText"))
                 }
                 .padding(.horizontal, 32)
