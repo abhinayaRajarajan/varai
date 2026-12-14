@@ -39,13 +39,13 @@ struct HomeView: View {
                     .padding(.horizontal, 40)
                     .padding(.top, 48)
                 
-                HStack(spacing: 20) {
+                EqualHeightCardRow(spacing: 20) {
                     
-                    NavigationLink(destination: LetterGridView(letters: tamilVowels, title: "Vowels - உயிர்")) {
+                    NavigationLink(destination: LetterGridView(letters: tamilVowels + [tamilAytham], title: "Vowels & Aytham")) {
                         LetterCategoryCard(
                             tamilTitle: "உயிர்",
                             englishTitle: "Vowels",
-                            about: "Uyir (உயிர்) · Breath Letters. The foundation of every Tamil sound",
+                            about: "Uyir (உயிர்) · Breath letters. The foundation of every Tamil sound.\nஃ · Aytham, a special letter",
                             tooltip: "Uyir — breath letters. The foundation of every Tamil sound"
                         )
                     }
@@ -67,6 +67,12 @@ struct HomeView: View {
                 Spacer()
                 
                 HStack {
+                    if let privacyPolicyURL = URL(string: "https://varai-privacy.netlify.app") {
+                        Link("Privacy Policy", destination: privacyPolicyURL)
+                            .font(.system(size: 20, weight: .light))
+                            .foregroundColor(Color("AccentSaffron"))
+                    }
+
                     Spacer()
                     Button {
                         showAbout = true
@@ -87,6 +93,32 @@ struct HomeView: View {
     }
 }
 
+private struct EqualHeightCardRow: Layout {
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard !subviews.isEmpty else { return .zero }
+        let totalSpacing = spacing * CGFloat(subviews.count - 1)
+        let idealCardWidth = subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        let width = proposal.width ?? (idealCardWidth * CGFloat(subviews.count) + totalSpacing)
+        let cardWidth = max(0, width - totalSpacing) / CGFloat(subviews.count)
+        let cardProposal = ProposedViewSize(width: cardWidth, height: nil)
+        let height = subviews.map { $0.sizeThatFits(cardProposal).height }.max() ?? 0
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard !subviews.isEmpty else { return }
+        let totalSpacing = spacing * CGFloat(subviews.count - 1)
+        let cardWidth = max(0, bounds.width - totalSpacing) / CGFloat(subviews.count)
+        let cardProposal = ProposedViewSize(width: cardWidth, height: bounds.height)
+        for (index, subview) in subviews.enumerated() {
+            let x = bounds.minX + CGFloat(index) * (cardWidth + spacing)
+            subview.place(at: CGPoint(x: x, y: bounds.minY), anchor: .topLeading, proposal: cardProposal)
+        }
+    }
+}
+
 struct LetterCategoryCard: View {
     @State private var isPressed = false
     
@@ -96,38 +128,37 @@ struct LetterCategoryCard: View {
     let tooltip: String
     
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            
+        VStack(alignment: .leading, spacing: 0) {
+            Text(tamilTitle)
+                .font(.system(size: 84, weight: .medium))
+                .foregroundColor(Color("AccentSaffron"))
+                .padding(.top, 36)
+                .padding(.horizontal, 32)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text(englishTitle)
+                    .font(.system(size: 30, weight: .semibold))
+                    .foregroundColor(Color("PrimaryText"))
+                Text(about)
+                    .font(.system(size: 17, weight: .light))
+                    .foregroundColor(Color("MutedText"))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 32)
+            .padding(.top, 16)
+
+            Spacer(minLength: 0)
+            .padding(.bottom, 32)
+        }
+        .frame(maxWidth: .infinity, minHeight: 280, alignment: .leading)
+        .background {
             RoundedRectangle(cornerRadius: 20)
                 .fill(Color("CardSurface"))
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color("CardBorder"), lineWidth: 0.5)
                 )
-            
-            VStack(alignment: .leading, spacing: 0) {
-                
-                Text(tamilTitle)
-                    .font(.system(size: 84, weight: .medium))
-                    .foregroundColor(Color("AccentSaffron"))
-                    .padding(.top, 36)
-                    .padding(.horizontal, 32)
-                
-                Spacer()
-                
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(englishTitle)
-                        .font(.system(size: 30, weight: .semibold))
-                        .foregroundColor(Color("PrimaryText"))
-                    Text(about)
-                        .font(.system(size: 17, weight: .light))
-                        .foregroundColor(Color("MutedText"))
-                }
-                .padding(.horizontal, 32)
-                .padding(.bottom, 32)
-            }
         }
-        .frame(height: 280)
     }
 }
 
@@ -146,25 +177,32 @@ struct AboutView: View {
                     
                     aboutSection(
                         label: "The Origin",
-                        headline: "Every curve has a reason.",
-                        body: "Tamil letters are rounded because they were written on palm leaves. Straight lines would tear the surface. Every curve you trace carries that memory.",
+                        headline: "Every curve has a reason",
+                        body: "Imagine drawing a letter on a palm leaf with a pointed stylus. A straight line along the grain could split the leaf, so rounded strokes may have made writing easier. The next time you trace a curve, picture that leaf beneath your hand.",
                         bgLetter: "அ"
                     )
                     
                     aboutSection(
                         label: "The Age",
-                        headline: "2,000 years of unbroken writing.",
-                        body: "Tamil is one of the world's oldest living languages. Its script has been written continuously for over two millennia.",
+                        headline: "Tamil carved in stone",
+                        body: "Some of the earliest Tamil letters we can still see were carved into rock more than 2,000 years ago. The letters you trace today look different, but they're part of the same long story.",
                         bgLetter: "தமிழ்"
                     )
                     
                     aboutSection(
                         label: "The Structure",
-                        headline: "247 characters. 18 roots.",
-                        body: "Every character in Tamil script emerges from just 18 root letters. You are learning where everything begins.",
+                        headline: "247 letters",
+                        body: "Start with 12 vowels and 18 consonants. Combine every vowel with every consonant and you get 216 more letters. Then there's ஃ, called Aytham, with its own place in the script. That brings the total to 247.",
                         bgLetter: "உ"
                     )
                     
+                    aboutSection(
+                        label: "The Dot",
+                        headline: "One dot changes the sound",
+                        body: "Look closely at க and க். That little dot is called a pulli (புள்ளி). Say ka, then stop just before the vowel. You're left with k. That's what the dot tells you to do.",
+                        bgLetter: "க்"
+                    )
+
                     VStack(alignment: .leading, spacing: 0) {
                         ZStack(alignment: .topLeading) {
                             Text("ஒ")
@@ -177,62 +215,29 @@ struct AboutView: View {
                                     .font(.system(size: 16, weight: .semibold))
                                     .foregroundColor(Color("AccentSaffron"))
                                 
-                                Text("Two families. One script.")
+                                Text("When life meets body")
                                     .font(.system(size: 36, weight: .medium))
                                     .foregroundColor(Color("PrimaryText"))
                                 
-                                Text("Tamil has two root families — Uyir, the vowels that carry breath, and Mei, the consonants that carry form. When they combine they create 216 compound characters. Together with the roots, that's 247 total.")
+                                Text("In Tamil, Uyir means life and Mei means body. Say க், the k sound you just met. Then give it the vowel அ. You get க, an Uyirmei letter: life and body together. You can hear what the vowel brings.")
                                     .font(.system(size: 18, weight: .light))
                                     .foregroundColor(Color("MutedText"))
                                     .lineSpacing(6)
                                 
-                                HStack(spacing: 16) {
-                                    HStack(spacing: 8) {
-                                        Text("உயிர்")
-                                            .font(.system(size: 18, weight: .medium))
-                                            .foregroundColor(Color("AccentSaffron"))
-                                        Text("Uyir — 12")
-                                            .font(.system(size: 14, weight: .light))
-                                            .foregroundColor(Color("MutedText"))
+                                ViewThatFits(in: .horizontal) {
+                                    HStack(spacing: 16) {
+                                        letterCount(tamil: "உயிர்", label: "Uyir (12)")
+                                        Text("×")
+                                        letterCount(tamil: "மெய்", label: "Mei (18)")
+                                        Text("=")
+                                        letterCount(tamil: "உயிர்மெய்", label: "Uyirmei (216)")
                                     }
-                                    .padding(.horizontal, 20)
-                                    .padding(.vertical, 12)
-                                    .background(Color("CardSurface"))
-                                    .cornerRadius(20)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 20)
-                                            .stroke(Color("CardBorder"), lineWidth: 0.5)
-                                    )
-                                    
-                                    Text("+")
-                                        .font(.system(size: 20, weight: .light))
-                                        .foregroundColor(Color("MutedText"))
-                                    
-                                    HStack(spacing: 8) {
-                                        Text("மெய்")
-                                            .font(.system(size: 18, weight: .medium))
-                                            .foregroundColor(Color("AccentSaffron"))
-                                        Text("Mei — 18")
-                                            .font(.system(size: 14, weight: .light))
-                                            .foregroundColor(Color("MutedText"))
-                                    }
-                                    .padding(.horizontal, 20)
-                                    .padding(.vertical, 12)
-                                    .background(Color("CardSurface"))
-                                    .cornerRadius(20)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 20)
-                                            .stroke(Color("CardBorder"), lineWidth: 0.5)
-                                    )
-                                    
-                                    Text("=")
-                                        .font(.system(size: 20, weight: .light))
-                                        .foregroundColor(Color("MutedText"))
-                                    
-                                    Text("247")
-                                        .font(.system(size: 36, weight: .bold, design: .rounded))
-                                        .foregroundColor(Color("AccentSaffron"))
+
+                                    Text("உயிர் Uyir (12) × மெய் Mei (18) = உயிர்மெய் Uyirmei (216)")
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
+                                .font(.system(size: 20, weight: .light))
+                                .foregroundColor(Color("MutedText"))
                                 .padding(.top, 8)
                             }
                             .padding(.horizontal, 60)
@@ -240,15 +245,8 @@ struct AboutView: View {
                         }
                     }
                     
-                    aboutSection(
-                        label: "The Sound",
-                        headline: "What you see is what you hear.",
-                        body: "Every Tamil letter has an exact, unchanging pronunciation. Unlike English, the script never lies.",
-                        bgLetter: "ந"
-                    )
-                    
                     VStack(spacing: 20) {
-                        Text("Pick up your pencil.")
+                        Text("Ready to write?")
                             .font(.system(size: 36, weight: .medium))
                             .foregroundColor(Color("AccentSaffron"))
                         
@@ -277,6 +275,26 @@ struct AboutView: View {
     }
     
     
+    private func letterCount(tamil: String, label: String) -> some View {
+        HStack(spacing: 8) {
+            Text(tamil)
+                .font(.system(size: 18, weight: .medium))
+                .foregroundColor(Color("AccentSaffron"))
+            Text(label)
+                .font(.system(size: 14, weight: .light))
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color("CardSurface"))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color("CardBorder"), lineWidth: 0.5)
+                }
+        }
+    }
+
     private func aboutSection(label: String, headline: String, body: String, bgLetter: String) -> some View {
         ZStack(alignment: .topLeading) {
             Text(bgLetter)

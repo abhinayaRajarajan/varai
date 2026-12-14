@@ -1,0 +1,4 @@
+.build/
+.swiftpm/playgrounds/
+xcuserdata/
+*.xcuserstate

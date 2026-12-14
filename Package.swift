@@ -16,26 +16,28 @@ let package = Package(
         .iOSApplication(
             name: "Varai",
             targets: ["AppModule"],
-            bundleIdentifier: "abhinaya.rajarajan.Varai",
+            bundleIdentifier: "com.abhinayarajarajan.Varai",
             teamIdentifier: "V99DN6D7GM",
             displayVersion: "1.0",
             bundleVersion: "1",
             appIcon: .asset("AppIcon"),
             accentColor: .presetColor(.orange),
             supportedDeviceFamilies: [
-                .pad,
-                .phone
+                .pad
             ],
             supportedInterfaceOrientations: [
                 .portrait,
                 .portraitUpsideDown(.when(deviceFamilies: [.pad]))
-            ]
+            ],
+            appCategory: .education,
+            additionalInfoPlistContentFilePath: "AppInfo.plist"
         )
     ],
     targets: [
         .executableTarget(
             name: "AppModule",
-            path: "."
+            path: ".",
+            exclude: ["AppInfo.plist"]
         )
     ],
     swiftLanguageVersions: [.version("6")]

@@ -21,6 +21,7 @@ struct TamilLetter: Identifiable {
 enum LetterType {
     case vowel
     case consonant
+    case aytham
 }
 
 struct TamilWord: Identifiable {
@@ -162,19 +163,20 @@ let tamilVowels: [TamilLetter] = [
             TamilWord(tamil: "ஔவியம்", english: "Envy", culturalNote: "Tamil ethics warned strongly against this")
         ],
         type: .vowel
-    ),
-    TamilLetter(
-        character: "ஃ",
-        transliteration: "ak",
-        pronunciation: "ak",
-        exampleWords: [
-            TamilWord(tamil: "எஃகு", english: "Steel", culturalNote: "One of the very few modern words that still uses ஃ"),
-            TamilWord(tamil: "மஃகான்", english: "Ancient place name", culturalNote: "Found in classical Tamil literature and inscriptions"),
-            TamilWord(tamil: "ஃ", english: "Aytham", culturalNote: "This character is unique to Tamil — found in no other script on earth")
-        ],
-        type: .vowel
     )
 ]
+
+let tamilAytham = TamilLetter(
+    character: "ஃ",
+    transliteration: "ak",
+    pronunciation: "ak",
+    exampleWords: [
+        TamilWord(tamil: "எஃகு", english: "Steel", culturalNote: "One of the very few modern words that still uses ஃ"),
+        TamilWord(tamil: "மஃகான்", english: "Ancient place name", culturalNote: "Found in classical Tamil literature and inscriptions"),
+        TamilWord(tamil: "ஃ", english: "Aytham", culturalNote: "This character is unique to Tamil — found in no other script on earth")
+    ],
+    type: .aytham
+)
 
 let tamilConsonants: [TamilLetter] = [
     TamilLetter(
@@ -380,7 +382,7 @@ let tamilConsonants: [TamilLetter] = [
 let culturalMilestones: [String] = [
     "Tamil letters are rounded because they were written on palm leaves — straight lines would tear the surface.",
     "Tamil is one of the world's oldest living languages, with a literary tradition spanning over 2,000 years.",
-    "The Tamil script has 247 characters — all emerging from just 18 root letters called Uyir and Mei.",
+    "Tamil has 247 characters: 12 vowels, 18 consonants, 216 combinations and the special letter ஃ (Aytham).",
     "Every Tamil letter has an exact, unchanging pronunciation. What you see is always what you hear.",
     "The Tolkāppiyam, Tamil's oldest grammar text, was written before 300 BCE and is still studied today."
 ]

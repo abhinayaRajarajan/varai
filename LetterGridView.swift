@@ -71,7 +71,7 @@ struct LetterTile: View {
                     .font(.system(size: 52, weight: .medium))
                     .foregroundColor(Color("AccentSaffron"))
                 
-                Text(letter.transliteration)
+                Text(letter.type == .aytham ? "Aytham" : letter.transliteration)
                     .font(.system(size: 13, weight: .light))
                     .foregroundColor(Color("MutedText"))
             }
